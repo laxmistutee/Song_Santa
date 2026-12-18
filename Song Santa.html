@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Song Santa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* one centred column: pick your name, confirm, see your match */
+:root{--bg:#f3f7f4;--fg:#14261f;--card:#fff;--line:#c9d8cf;--accent:#b3203a;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c17;--fg:#e9f2ec;--card:#182a22;--line:#2f4a3e;--accent:#ff6b7f;--on:#1b070b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1c17;--fg:#e9f2ec;--card:#182a22;--line:#2f4a3e;--accent:#ff6b7f;--on:#1b070b;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:420px;margin:auto;text-align:center}
+h1{font:700 36px/1.1 Georgia,serif;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
+button{font:inherit;padding:14px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent)}
+.go{background:var(--accent);color:var(--on);border-color:var(--accent);padding:12px 20px;margin:4px}
+.name{font:700 44px Georgia,serif;color:var(--accent);margin:8px 0 20px}
+</style>
+<main><h1>&#127925; Song Santa</h1><div id="v"></div></main>
+<script>
+const D={"Laxmi": "aWhkaVY=", "Ashish": "a2V2aVY=", "Shobhita": "cmVlbWFT", "Sameer": "YXRpaGJvaFM=", "Vivek": "YWh0c0E=", "Utkarsh": "aXR1cmhT", "Vidhi": "aHNyYWt0VQ==", "Shruti": "aW14YUw=", "Astha": "aHNpaHNB"};
+const v=document.getElementById("v");
+function el(t,x,c){const e=document.createElement(t);e.textContent=x;if(c)e.className=c;v.append(e);return e}
+function home(){v.replaceChildren();el("p","Tap your own name. No peeking at anyone else's!");const g=el("div","","grid");
+for(const n in D){const b=document.createElement("button");b.textContent=n;b.onclick=()=>ask(n);g.append(b)}}
+function ask(n){v.replaceChildren();el("p","Are you really "+n+"?");el("p","If not, go back. Santa is watching \u{1F440}");
+el("button","Yes, I'm "+n,"go").onclick=()=>show(n);el("button","Go back").onclick=home}
+function show(n){v.replaceChildren();el("p",n+", you're Song Santa for");el("div",[...atob(D[n])].reverse().join(""),"name");
+el("p","Pick a song for them, add one line on why, and keep it secret.");el("button","Hide it","go").onclick=home}
+home();
+</script>
+
+</body></html>
